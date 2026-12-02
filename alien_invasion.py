@@ -133,7 +133,14 @@ class AlienInvasion:
             # sleep(0.5) removed
         else:
             self.game_over.play()  # sound when last ship is destroyed
-            pygame.mixer.music.stop()
+            # added game over music call
+            pygame.mixer.music.load(self.settings.game_over_music)
+            # adjusted volume
+            pygame.mixer.music.set_volume(0.2)
+            # infinite loop
+            pygame.mixer.music.play(-1)
+            # commented out
+            # pygame.mixer.music.stop()
             self.game_active = False
 
     def _reset_level(self):
@@ -152,6 +159,10 @@ class AlienInvasion:
         self.ship._center_ship()
         self.game_active = True
         pygame.mouse.set_visible(False)
+        # next two lines were added to make sure in-game music
+        # plays (with lowered volume) when player loses and starts over
+        pygame.mixer.music.load(self.settings.bg_music)
+        pygame.mixer.music.set_volume(0.2)
         pygame.mixer.music.play(-1)  # the -1 makes it loop
 
     def _update_screen(self):

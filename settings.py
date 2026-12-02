@@ -44,6 +44,9 @@ class Settings:
         # background music during game play
         self.bg_music = Path.cwd() / "Assets" / "sound" / "background_music.mp3"
 
+        # game over music
+        self.game_over_music = Path.cwd() / "Assets" / "sound" / "end_music.mp3"
+
         # player ship explosion sound
         self.ship_explosion_sound = Path.cwd() / "Assets" / "sound" / "ship_asplode.mp3"
 
@@ -89,7 +92,7 @@ class Settings:
         # original fleet_speed
         # self.fleet_speed = 2
 
-        self.fleet_speed = 12  # set to 200 for testing
+        self.fleet_speed = 12  # set to 200 for testing, 12 for normal
 
         # added a delay
         self.fleet_step_delay = 250
