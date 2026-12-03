@@ -18,6 +18,7 @@ from time import sleep
 from button import Button
 from hud import HUD
 from shipboom import ShipExplosion
+from alienboom import AlienExplosion
 
 
 class AlienInvasion:
@@ -72,6 +73,9 @@ class AlienInvasion:
         self.game_over = pygame.mixer.Sound(self.settings.game_over)
         self.game_over.set_volume(0.5)
 
+        # alien explosion
+        self.alien_explosions = pygame.sprite.Group()
+
     def run_game(self):
         """Start the main loop for the game, process updates and render frames."""
 
@@ -86,6 +90,8 @@ class AlienInvasion:
                 else:
                     self.ship.update()
                     self.alien_fleet.update_fleet()
+                    # alien explosion code reference
+                    self.alien_explosions.update()
                     self._check_collisions()
             self._update_screen()
             self.clock.tick(self.settings.FPS)
@@ -102,6 +108,11 @@ class AlienInvasion:
             self._check_game_status()
         collisions = self.alien_fleet.check_collisions(self.ship.arsenal.arsenal)
         if collisions:
+            # alien explosions
+            for alien in collisions:
+                self.alien_explosions.add(
+                    AlienExplosion(self.settings, alien.rect.center)
+                )
             self.game_stats.shots_hit += len(collisions)
             self.impact_sound.play()
             self.impact_sound.fadeout(1000)
@@ -148,6 +159,7 @@ class AlienInvasion:
         self.ship.arsenal.arsenal.empty()
         self.alien_fleet.fleet.empty()
         self.alien_fleet.create_fleet()
+        self.alien_explosions.empty()
 
     def restart_game(self):
         """Reset the game state to allow for a new game session."""
@@ -173,6 +185,8 @@ class AlienInvasion:
         else:
             self.ship.draw()
         self.alien_fleet.draw()
+        # alien explosion
+        self.alien_explosions.draw(self.screen)
         self.HUD.draw()
 
         if not self.game_active:
