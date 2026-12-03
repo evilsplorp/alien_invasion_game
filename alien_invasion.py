@@ -194,6 +194,8 @@ class AlienInvasion:
 
         if not self.game_active:
             self.play_button.draw()
+            # added call for leaderboard
+            self.HUD.leaderboard()
             pygame.mouse.set_visible(True)
 
         pygame.display.flip()

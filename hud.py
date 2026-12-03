@@ -14,6 +14,9 @@ class HUD:
         self.font = pygame.font.Font(
             self.settings.font_file, self.settings.HUD_font_size
         )
+        # larger font size for the leaderboard header
+        self.header_font = pygame.font.Font(self.settings.font_file, 34)
+
         self.padding = 10
         self.update_scores()
         self.update_hit_percent()
@@ -123,11 +126,45 @@ class HUD:
         top 5 recorded scores.
         """
         # box size for leaderboard
-        box_w = 360
-        box_y = 230
-        play_rect = self.game.play_button
+        box_w = 500
+        box_h = 250
+        play_rect = self.game.play_button.rect
 
         # position leaderboard below PLAY button
-        box_rect = pygame.Rect(0, 0, box_x, box_y)
+        box_rect = pygame.Rect(0, 0, box_w, box_h)
         box_rect.centerx = play_rect.centerx
         box_rect.top = play_rect.bottom + 30
+
+        # Semi-transparent background with a white border
+        box_surface = pygame.Surface((box_w, box_h), pygame.SRCALPHA)
+        # purple!
+        box_surface.fill((20, 10, 40, 210))
+        self.screen.blit(box_surface, box_rect)
+        pygame.draw.rect(
+            self.screen, self.settings.text_color, box_rect, width=2, border_radius=10
+        )
+
+        # header for leaderboard; updated to have larger font size
+        header_img = self.header_font.render(
+            "Top 5 Scores", True, self.settings.text_color
+        )
+        header_rect = header_img.get_rect(
+            centerx=box_rect.centerx, top=box_rect.top + 15
+        )
+        self.screen.blit(header_img, header_rect)
+
+        # Display up to 5 scores
+        y_offset = header_rect.bottom + 15
+        for idx in range(5):
+            if idx < len(self.game_stats.top5):
+                entry = self.game_stats.top5[idx]
+                row_text = f"{idx + 1}. {entry['score']:,} (Level: {entry['level']} and {entry['hit_percent']}% accuracy)"
+            else:
+                row_text = f"{idx + 1}. ---"
+
+            row_img = self.font.render(row_text, True, self.settings.text_color)
+            row_rect = row_img.get_rect(centerx=box_rect.centerx, top=y_offset)
+            self.screen.blit(row_img, row_rect)
+            y_offset += 34
+
+        # need to add call to alien_invasion.py
