@@ -150,6 +150,9 @@ class AlienInvasion:
             pygame.mixer.music.set_volume(0.2)
             # infinite loop
             pygame.mixer.music.play(-1)
+            # added line for top 5 score
+            self.game_stats.record_top5()
+
             # commented out
             # pygame.mixer.music.stop()
             self.game_active = False
