@@ -4,7 +4,7 @@ Track 2 Assets, Final
 Raymond Black
 Creating a basic 'Space Invader'-type game in pieces
 Resources: Copied from tutorial videos
-2026-11-23
+2026-12-03
 """
 
 import sys
@@ -135,7 +135,7 @@ class AlienInvasion:
 
     def _finish_ship_hit(self):
         """
-        Confirm the player still has ships left after animation ends
+        Confirm the player still has ships left after animation ends.
         """
         if self.game_stats.ships_left > 0:
             self.game_stats.ships_left -= 1
@@ -152,6 +152,11 @@ class AlienInvasion:
             pygame.mixer.music.play(-1)
             # added line for top 5 score
             self.game_stats.record_top5()
+
+            # added HUD updates
+            self.HUD.update_scores()
+            self.HUD.update_hit_percent()
+            self.HUD.update_hi_score_level()
 
             # commented out
             # pygame.mixer.music.stop()

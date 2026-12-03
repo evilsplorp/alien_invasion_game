@@ -14,6 +14,13 @@ class GameStats:
         self.game = game
         self.settings = game.settings
         self.max_score = 0
+
+        # added defaults
+        self.hi_score = 0
+        self.hi_score_level = 0
+        self.hi_score_hit_percent = 0.0
+        self.top5 = []
+
         self.init_saved_scores()
         self.reset_stats()
 
@@ -24,25 +31,44 @@ class GameStats:
             contents = self.path.read_text()
             if not contents:
                 print("file empty")
-                self.hi_score = 0
-                self.hi_score_hit_percent = 0.0
-                self.hi_score_level = 1
+                # removing as test
+                # self.hi_score = 0
+                # self.hi_score_hit_percent = 0.0
+                # self.hi_score_level = 1
                 # updating to store top 5 scores
                 self.top5 = []
             else:
                 scores = json.loads(contents)
-                self.hi_score = scores.get("hi_score", 0)
-                self.hi_score_hit_percent = scores.get("hi_score_hit_percent", 0.0)
-                self.hi_score_level = scores.get("hi_score_level", 1)
+                # removed as test
+                # self.hi_score = scores.get("hi_score", 0)
+                # self.hi_score_hit_percent = scores.get("hi_score_hit_percent", 0.0)
+                # self.hi_score_level = scores.get("hi_score_level", 1)
                 # updating for top 5 scores
                 self.top5 = scores.get("top5", [])
+            # making sure scores are synced
+            self._sync_scores()
         else:
-            self.hi_score = 0
-            self.hi_score_hit_percent = 0.0
-            self.hi_score_level
+            # removed as test
+            # self.hi_score = 0
+            # self.hi_score_hit_percent = 0.0
+            # self.hi_score_level = 1
             # updating for top 5 scores
             self.top5 = []
             self.save_scores()
+
+    def _sync_scores(self):
+        """
+        Make sure the overall high score and leader #1 are matched.
+        """
+        if self.top5:
+            best = self.top5[0]
+            self.hi_score = best["score"]
+            self.hi_score_level = best["level"]
+            self.hi_score_hit_percent = best["hit_percent"]
+        else:
+            self.hi_score = 0
+            self.hi_score_level = 1
+            self.hi_score_hit_percent = 0.0
 
     # adding new function for top 5 score handling
     def record_top5(self):
@@ -59,6 +85,7 @@ class GameStats:
             )
             self.top5.sort(key=lambda entry: entry["score"], reverse=True)
             self.top5 = self.top5[:5]
+            self._sync_scores()
             self.save_scores()
 
     def save_scores(self):
