@@ -1,6 +1,6 @@
 """
 Alien Invasion Game
-Track 2 Assets, Milestone 2
+Track 2 Assets, Final
 Raymond Black
 Creating a basic 'Space Invader'-type game in pieces
 Resources: Copied from tutorial videos
