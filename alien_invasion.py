@@ -206,7 +206,8 @@ class AlienInvasion:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
-                self.game_stats.save_scores()
+                # don't want scores saved unless it's a complete game (all player ships destroyed)
+                # self.game_stats.save_scores()
                 pygame.quit()
                 sys.exit()
             elif event.type == pygame.KEYDOWN and self.game_active == True:
@@ -247,11 +248,13 @@ class AlienInvasion:
                 self.laser_sound.fadeout(750)
         elif event.key == pygame.K_ESCAPE:
             pygame.mixer.music.stop()
-            self.game_stats.save_scores()
+            # don't want scores saved unless it's a complete game (all player ships destroyed)
+            # self.game_stats.save_scores()
             self.game_active = False
         elif event.key == pygame.K_q:
             self.running = False
-            self.game_stats.save_scores()
+            # don't want scores saved unless it's a complete game (all player ships destroyed)
+            # self.game_stats.save_scores()
             pygame.mixer.music.stop()
             pygame.quit()
             sys.exit()
