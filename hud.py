@@ -116,3 +116,18 @@ class HUD:
         self.screen.blit(self.hit_image, self.hit_rect)
         self.screen.blit(self.hi_level_image, self.hi_level_rect)
         self._draw_lives()
+
+    def leaderboard(self):
+        """
+        Draw a leaderboard box under the 'PLAY' button showing the
+        top 5 recorded scores.
+        """
+        # box size for leaderboard
+        box_w = 360
+        box_y = 230
+        play_rect = self.game.play_button
+
+        # position leaderboard below PLAY button
+        box_rect = pygame.Rect(0, 0, box_x, box_y)
+        box_rect.centerx = play_rect.centerx
+        box_rect.top = play_rect.bottom + 30
