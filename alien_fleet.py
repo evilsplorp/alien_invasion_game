@@ -57,7 +57,12 @@ class AlienFleet:
                 if col % 2 == 0 or row % 2 == 0:
                     continue
                 image_index = ((row // 2) + (col // 2)) % 2
-                self._create_alien(current_x, current_y, image_index)
+
+                # adding direction function
+                direction = -1 if (row // 2) % 2 == 0 else 1
+
+                # added direction option
+                self._create_alien(current_x, current_y, image_index, direction)
 
     def calculate_offsets(self, alien_w, alien_h, screen_w, fleet_w, fleet_h):
         """
@@ -89,11 +94,14 @@ class AlienFleet:
 
         return int(fleet_w), int(fleet_h)
 
-    def _create_alien(self, current_x: int, current_y: int, image_index: int = 0):
+    # added direction
+    def _create_alien(
+        self, current_x: int, current_y: int, image_index: int = 0, direction: int = 1
+    ):
         """
         Creating the individual aliens in the fleet.
         """
-        new_alien = Alien(self, current_x, current_y, image_index)
+        new_alien = Alien(self, current_x, current_y, image_index, direction)
         self.fleet.add(new_alien)
 
     def _check_fleet_edges(self):
@@ -104,7 +112,8 @@ class AlienFleet:
         for alien in self.fleet:
             if alien.check_edges():
                 self._drop_alien_fleet()
-                self.fleet_direction *= -1
+                for a in self.fleet:
+                    a.direction *= -1
                 return True
         return False
 

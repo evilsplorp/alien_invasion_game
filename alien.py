@@ -9,7 +9,15 @@ if TYPE_CHECKING:
 class Alien(Sprite):
     """A class to manage individual bullets fired from the player's ship."""
 
-    def __init__(self, fleet: "AlienFleet", x: float, y: float, image_index: int = 0):
+    # adding a new aspect of the function to allow a new fleet movement: direction
+    def __init__(
+        self,
+        fleet: "AlienFleet",
+        x: float,
+        y: float,
+        image_index: int = 0,
+        direction: int = 1,
+    ):
         """Initialize the bullet sprite, load it, and make sure it launches from the ship's midtop."""
         super().__init__()
         self.fleet = fleet
@@ -48,6 +56,9 @@ class Alien(Sprite):
         self.y = float(self.rect.y)
         self.x = float(self.rect.x)
 
+        # adding direction stuff
+        self.direction = direction
+
     def swap_image(self):
         """Toggles between the two images"""
         self.image_index = (self.image_index + 1) % len(self.images)
@@ -58,7 +69,12 @@ class Alien(Sprite):
 
         temp_speed = self.settings.fleet_speed
 
-        self.x += temp_speed * self.fleet.fleet_direction
+        # commenting out for fleet movement change
+        # self.x += temp_speed * self.fleet.fleet_direction
+
+        # changing for alternating fleet direction
+        self.x += temp_speed * self.direction
+
         self.rect.x = self.x
         self.rect.y = self.y
 
@@ -66,8 +82,16 @@ class Alien(Sprite):
         """
         Locate the edges of the screen.
         """
-        next_step = self.settings.fleet_speed * self.fleet.fleet_direction
-        if self.fleet.fleet_direction > 0:
+        # same modification as above. this is commented out in favor of below
+        # next_step = self.settings.fleet_speed * self.fleet.fleet_direction
+
+        # changing for alternating fleet direction
+        next_step = self.settings.fleet_speed * self.direction
+
+        # commenting this
+        # if self.fleet.fleet_direction > 0:
+        # in favor of this
+        if self.direction > 0:
             return (
                 self.rect.right >= self.boundaries.right
                 or self.rect.left <= self.boundaries.left
