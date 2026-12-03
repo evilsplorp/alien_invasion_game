@@ -55,6 +55,10 @@ class Settings:
         self.explosion_size = 90
         self.explosion_frame_delay = 35
 
+        # alien explosion settings (smaller and faster than player ship)
+        self.alien_explosion_size = 45
+        self.alien_explosion_frame_delay = 15
+
         self.alien_file = Path.cwd() / "Assets" / "images" / "purple_enemy_1.png"
         self.alien_file_2 = Path.cwd() / "Assets" / "images" / "purple_enemy_2.png"
 
@@ -92,7 +96,7 @@ class Settings:
         # original fleet_speed
         # self.fleet_speed = 2
 
-        self.fleet_speed = 12  # set to 200 for testing, 12 for normal
+        self.fleet_speed = 200  # set to 200 for testing, 12 for normal
 
         # added a delay
         self.fleet_step_delay = 250
