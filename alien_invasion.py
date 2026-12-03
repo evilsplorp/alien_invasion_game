@@ -247,7 +247,8 @@ class AlienInvasion:
         elif event.key == pygame.K_SPACE:
             if self.ship.fire():
                 self.game_stats.shots_fired += 1
-                self.HUD.update_hit_percent()
+                # updated from hit percent to current hit percent
+                self.HUD._update_current_hit_percent()
                 self.laser_sound.play()
                 # self.laser_sound.fadeout(250)
                 self.laser_sound.fadeout(750)

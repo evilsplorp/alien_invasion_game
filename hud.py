@@ -17,6 +17,9 @@ class HUD:
         # larger font size for the leaderboard header
         self.header_font = pygame.font.Font(self.settings.font_file, 34)
 
+        # larger font size for the current score
+        self.score_font = pygame.font.Font(self.settings.font_file, 34)
+
         self.padding = 10
         self.update_scores()
         self.update_hit_percent()
@@ -34,19 +37,24 @@ class HUD:
 
     def update_scores(self):
         """Update the score, max score, and hi score images for the HUD."""
-        self._update_max_score()
+        # hiding max score
+        # self._update_max_score()
         self._update_score()
+        # adding hit percent
+        self._update_current_hit_percent()
         self._update_hi_score()
 
     def _update_score(self):
         """Render the current score as an image."""
         score_str = f"Score: {self.game_stats.score: ,.0f}"
-        self.score_image = self.font.render(
+        self.score_image = self.score_font.render(
             score_str, True, self.settings.text_color, None
         )
         self.score_rect = self.score_image.get_rect()
         self.score_rect.right = self.boundaries.right - self.padding
-        self.score_rect.top = self.max_score_rect.bottom + self.padding
+        # removing reference to max score
+        # self.score_rect.top = self.max_score_rect.bottom + self.padding
+        self.score_rect.top = self.padding - 5
 
     def _update_max_score(self):
         """Render the current max score as an image."""
@@ -69,7 +77,7 @@ class HUD:
 
     def update_level(self):
         """Render the current level as an image."""
-        level_str = f"Level: {self.game_stats.level: ,.0f}"
+        level_str = f"Current Level: {self.game_stats.level: ,.0f}"
         self.level_image = self.font.render(
             level_str, True, self.settings.text_color, None
         )
@@ -90,6 +98,19 @@ class HUD:
         self.hit_rect.left = self.hi_score_rect.centerx + 10
         self.hit_rect.top = self.hi_score_rect.bottom + 10
 
+    # added new function for current hit percent
+    def _update_current_hit_percent(self):
+        """
+        Render the current hit percent below the current score.
+        """
+        current_hit_str = f"Current Hit: {self.game_stats.get_hit_percent():.1f}%"
+        self.current_hit_image = self.font.render(
+            current_hit_str, True, self.settings.text_color
+        )
+        self.current_hit_rect = self.current_hit_image.get_rect()
+        self.current_hit_rect.right = self.score_rect.right
+        self.current_hit_rect.top = self.score_rect.bottom + 10
+
     def update_hi_score_level(self):
         """
         Render the hi level positioned to the left of the hit percentage.
@@ -100,7 +121,7 @@ class HUD:
         )
         self.hi_level_rect = self.hi_level_image.get_rect()
         self.hi_level_rect.top = self.hit_rect.top
-        self.hi_level_rect.right = self.hi_score_rect.centerx - 10
+        self.hi_level_rect.right = self.hi_score_rect.centerx - 20
 
     def _draw_lives(self):
         """Draw the remaining lives as ship images in the HUD."""
@@ -113,8 +134,11 @@ class HUD:
     def draw(self):
         """Draw the HUD elements onto the screen."""
         self.screen.blit(self.hi_score_image, self.hi_score_rect)
-        self.screen.blit(self.max_score_image, self.max_score_rect)
+        # hiding max score
+        # self.screen.blit(self.max_score_image, self.max_score_rect)
         self.screen.blit(self.score_image, self.score_rect)
+        # added hit percent
+        self.screen.blit(self.current_hit_image, self.current_hit_rect)
         self.screen.blit(self.level_image, self.level_rect)
         self.screen.blit(self.hit_image, self.hit_rect)
         self.screen.blit(self.hi_level_image, self.hi_level_rect)

@@ -86,7 +86,8 @@ class Settings:
     def initialize_dynamic_settings(self):
         """Initialize settings that change throughout the game."""
         self.ship_speed = 5
-        self.starting_ship_count = 3
+        # adjusted to correctly provide a total of three lives
+        self.starting_ship_count = 2
 
         self.bullet_w = 25
         self.bullet_h = 80
@@ -96,7 +97,7 @@ class Settings:
         # original fleet_speed
         # self.fleet_speed = 2
 
-        self.fleet_speed = 400  # set to 400 for testing, 12 for normal
+        self.fleet_speed = 12  # set to 400 for testing, 12 for normal
 
         # added a delay
         self.fleet_step_delay = 250
