@@ -27,15 +27,38 @@ class GameStats:
                 self.hi_score = 0
                 self.hi_score_hit_percent = 0.0
                 self.hi_score_level = 1
+                # updating to store top 5 scores
+                self.top5 = []
             else:
                 scores = json.loads(contents)
                 self.hi_score = scores.get("hi_score", 0)
                 self.hi_score_hit_percent = scores.get("hi_score_hit_percent", 0.0)
                 self.hi_score_level = scores.get("hi_score_level", 1)
+                # updating for top 5 scores
+                self.top5 = scores.get("top5", [])
         else:
             self.hi_score = 0
             self.hi_score_hit_percent = 0.0
             self.hi_score_level
+            # updating for top 5 scores
+            self.top5 = []
+            self.save_scores()
+
+    # adding new function for top 5 score handling
+    def record_top5(self):
+        """
+        Add the game scores to top5, sort it descending, and keep only the top 5.
+        """
+        if self.score > 0:
+            self.top5.append(
+                {
+                    "score": self.score,
+                    "level": self.level,
+                    "hit_percent": round(self.get_hit_percent(), 1),
+                }
+            )
+            self.top5.sort(key=lambda entry: entry["score"], reverse=True)
+            self.top5 = self.top5[:5]
             self.save_scores()
 
     def save_scores(self):
@@ -44,6 +67,7 @@ class GameStats:
             "hi_score": self.hi_score,
             "hi_score_hit_percent": round(self.hi_score_hit_percent, 1),
             "hi_score_level": self.hi_score_level,
+            "top5": self.top5,
         }
         contents = json.dumps(scores, indent=4)
         try:
