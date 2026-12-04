@@ -151,7 +151,7 @@ class HUD:
         """
         # box size for leaderboard
         box_w = 500
-        box_h = 250
+        box_h = 310
         play_rect = self.game.play_button.rect
 
         # position leaderboard below PLAY button
@@ -168,12 +168,23 @@ class HUD:
             self.screen, self.settings.text_color, box_rect, width=2, border_radius=10
         )
 
+        # adding a title line
+        top_line_img = self.header_font.render(
+            "Alien Invasion: Purple Edition", True, self.settings.text_color
+        )
+        top_line_rect = top_line_img.get_rect(
+            centerx=box_rect.centerx, top=box_rect.top + 15
+        )
+        self.screen.blit(top_line_img, top_line_rect)
+
         # header for leaderboard; updated to have larger font size
         header_img = self.header_font.render(
-            "Top 5 Scores", True, self.settings.text_color
+            "Top 5 Scores",
+            True,
+            self.settings.text_color,
         )
         header_rect = header_img.get_rect(
-            centerx=box_rect.centerx, top=box_rect.top + 15
+            centerx=box_rect.centerx, top=top_line_rect.bottom + 10
         )
         self.screen.blit(header_img, header_rect)
 
@@ -191,4 +202,11 @@ class HUD:
             self.screen.blit(row_img, row_rect)
             y_offset += 34
 
-        # need to add call to alien_invasion.py
+        # adding a dev studio name and year
+        bottom_line_img = self.font.render(
+            "Evil Bastard Productions 2026", True, self.settings.text_color
+        )
+        bottom_line_rect = bottom_line_img.get_rect(
+            centerx=box_rect.centerx, bottom=header_rect.bottom + 250
+        )
+        self.screen.blit(bottom_line_img, bottom_line_rect)

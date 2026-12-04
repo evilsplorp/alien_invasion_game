@@ -1,5 +1,5 @@
 """
-Alien Invasion Game
+Alien Invasion: Purple Edition
 Track 2 Assets, Final
 Raymond Black
 Creating a basic 'Space Invader'-type game in pieces

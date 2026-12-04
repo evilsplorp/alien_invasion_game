@@ -5,7 +5,7 @@ class Settings:
     """A class to manage all the global settings for the game."""
 
     def __init__(self):
-        self.name: str = "Alien Invasion Purple Edition"
+        self.name: str = "Alien Invasion: Purple Edition"
         self.screen_w = 1200
         # original size
         # self.screen_h = 800
