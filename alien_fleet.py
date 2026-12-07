@@ -21,7 +21,6 @@ class AlienFleet:
         self.fleet_direction = self.settings.fleet_direction
         self.fleet_drop_speed = self.settings.fleet_drop_speed
         self.last_move_time = pygame.time.get_ticks()
-
         self.create_fleet()
 
     def create_fleet(self):
@@ -32,14 +31,12 @@ class AlienFleet:
         alien_h = self.settings.alien_h
         screen_w = self.settings.screen_w
         screen_h = self.settings.screen_h
-
         fleet_w, fleet_h = self.calulate_fleet_size(
             alien_w, screen_w, alien_h, screen_h
         )
         x_offset, y_offset = self.calculate_offsets(
             alien_w, alien_h, screen_w, fleet_w, fleet_h
         )
-
         self._create_rectangle_fleet(
             alien_w, alien_h, fleet_w, fleet_h, x_offset, y_offset
         )
@@ -57,11 +54,7 @@ class AlienFleet:
                 if col % 2 == 0 or row % 2 == 0:
                     continue
                 image_index = ((row // 2) + (col // 2)) % 2
-
-                # adding direction function
                 direction = -1 if (row // 2) % 2 == 0 else 1
-
-                # added direction option
                 self._create_alien(current_x, current_y, image_index, direction)
 
     def calculate_offsets(self, alien_w, alien_h, screen_w, fleet_w, fleet_h):
@@ -81,20 +74,16 @@ class AlienFleet:
         """
         fleet_w = screen_w // alien_w
         fleet_h = (screen_h / 2) // alien_h
-
         if fleet_w % 2 == 0:
             fleet_w -= 1
         else:
             fleet_w -= 2
-
         if fleet_h % 2 == 0:
             fleet_h -= 1
         else:
             fleet_h -= 2
-
         return int(fleet_w), int(fleet_h)
 
-    # added direction
     def _create_alien(
         self, current_x: int, current_y: int, image_index: int = 0, direction: int = 1
     ):
@@ -123,14 +112,12 @@ class AlienFleet:
         """
         for alien in self.fleet:
             alien.y += self.fleet_drop_speed
-            # adjusting drop
             alien.rect.y = alien.y
 
     def update_fleet(self):
         """
         Monitor the edges of the screen for the alien fleet.
         """
-        # self._check_fleet_edges()
         current_time = pygame.time.get_ticks()
         if current_time - self.last_move_time >= self.settings.fleet_step_delay:
             self.last_move_time = current_time
@@ -150,7 +137,6 @@ class AlienFleet:
         Check for collisions between sprites.
         """
         collisions = pygame.sprite.groupcollide(self.fleet, other_group, True, True)
-
         if collisions:
             for alien in self.fleet:
                 alien.swap_image()
@@ -162,10 +148,7 @@ class AlienFleet:
         """
         alien: Alien
         for alien in self.fleet:
-            # if alien.rect.bottom >= self.settings.screen_h:
-            if (
-                alien.rect.bottom >= self.game.ship.rect.top
-            ):  # explosion happened at wrong time
+            if alien.rect.bottom >= self.game.ship.rect.top:
                 return True
         return False
 
